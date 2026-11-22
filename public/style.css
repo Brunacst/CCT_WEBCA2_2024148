@@ -594,6 +594,13 @@ a.button {
     display: inline-block;
 }
 
+/* <button> elements do not inherit the page font by default */
+.button,
+.remove-button {
+    font-size: 15px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
 .hero-text .button {
     margin-right: 10px;
 }
