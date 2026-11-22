@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>ShelfKeeper - Checkout</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header: logo links back to the home page on every page -->
+    <header>
+        <div class="container">
+            <a href="index.html"><img src="images/logo.png" alt="ShelfKeeper logo" class="logo"></a>
+        </div>
+
+        <!-- Navigation menu: same on all pages. Basket count and Login/Logout links are filled in by js/common.js -->
+        <nav class="navbar">
+            <div class="container">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Plans &amp; Services</a></li>
+                    <li><a href="inventory.html">Inventory</a></li>
+                    <li><a href="movements.html">Stock Movements</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li class="nav-basket"><a href="basket.html" class="active">Basket (<span id="basketCount">0</span>)</a></li>
+                    <li id="accountLinks" class="nav-account"></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-heading">
+            <span class="small-title">SHOP / CHECKOUT</span>
+            <h1 class="section-header">Checkout</h1>
+            <p class="section-description">Review your order and place it. This is a demo shop, so no payment is taken.</p>
+        </section>
+
+        <section class="info">
+            <!-- Filled in by js/checkout.js: order summary, or a confirmation message after ordering -->
+            <div id="checkoutArea"><p>Loading...</p></div>
+        </section>
+
+        <section class="info hidden" id="ordersSection">
+            <h2>Your orders</h2>
+            <div id="ordersArea"></div>
+        </section>
+    </main>
+
+    <footer> <!-- Footer: same on every page -->
+        <p>&copy; 2026 ShelfKeeper | Simple stock management for small businesses</p>
+    </footer>
+    <script src="js/common.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+
+</html>

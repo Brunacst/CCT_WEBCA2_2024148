@@ -5,8 +5,6 @@
     <title>ShelfKeeper - Home</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Simple inventory management for small businesses.">
-
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -14,18 +12,20 @@
     <!-- Header: logo links back to the home page on every page -->
     <header>
         <div class="container">
-            <a class="active" href="index.html"><img src="images/logo.png" alt="ShelfKeeper logo" class="logo"></a>
-
+            <a href="index.html"><img src="images/logo.png" alt="ShelfKeeper logo" class="logo"></a>
         </div>
 
-        <!-- Navigation menu: same on all pages so the user can return home easily -->
+        <!-- Navigation menu: same on all pages. Basket count and Login/Logout links are filled in by js/common.js -->
         <nav class="navbar">
             <div class="container">
                 <ul>
                     <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="shop.html">Plans &amp; Services</a></li>
                     <li><a href="inventory.html">Inventory</a></li>
                     <li><a href="movements.html">Stock Movements</a></li>
                     <li><a href="contact.html">Contact Us</a></li>
+                    <li class="nav-basket"><a href="basket.html">Basket (<span id="basketCount">0</span>)</a></li>
+                    <li id="accountLinks" class="nav-account"></li>
                 </ul>
             </div>
         </nav>
@@ -38,7 +38,8 @@
                 <h1>Keep your stock under control</h1>
                 <p>ShelfKeeper helps small businesses organise products, check quantities and keep track of stock
                     movements.</p>
-                <a class="button" href="inventory.html">View Inventory</a>
+                <a class="button" href="shop.html">See Plans &amp; Prices</a>
+                <a class="button secondary-button" href="inventory.html">View Inventory</a>
             </div>
             <div class="hero-image"><img src="images/warehouse2.png" alt="Small business warehouse"></div>
         </section>
@@ -110,12 +111,15 @@
                 ShelfKeeper provides a simple way to view stock information.</p>
             <div class="highlight"><strong>Our service:</strong> We can also help small businesses organise their
                 existing inventory and set up their stock system.</div>
-            <a class="buttonindex" href="contact.html">Ask Us a Question</a>
+            <a class="buttonindex" href="shop.html">Choose a Plan</a>
+            <a class="buttonindex secondary-link" href="contact.html">Ask Us a Question</a>
         </section>
     </main>
+
     <footer> <!-- Footer: same on every page -->
         <p>&copy; 2026 ShelfKeeper | Simple stock management for small businesses</p>
     </footer>
+    <script src="js/common.js"></script>
 </body>
 
 </html>

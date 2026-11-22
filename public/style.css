@@ -545,3 +545,298 @@ footer {
 
 }
 
+
+
+/* ============================================================
+   CA2 additions: shop, basket, checkout, login and workspace
+   (same colours as CA1)
+   ============================================================ */
+
+/* Navigation: links wrap onto a new line on small screens.
+   Basket and account links are pushed to the right with margin-left: auto */
+.navbar ul {
+    flex-wrap: wrap;
+}
+
+.nav-basket {
+    margin-left: auto;
+}
+
+.nav-account {
+    display: flex;
+    align-items: center;
+}
+
+.nav-user {
+    color: #66808e;
+    padding: 15px 10px;
+}
+
+/* Used by JavaScript to show or hide sections */
+.hidden {
+    display: none !important;
+}
+
+/* Second (outline) style for buttons next to a main button */
+.secondary-button,
+.secondary-link {
+    background: white;
+    color: #078a86;
+    border: 2px solid #078a86;
+}
+
+.secondary-button:hover,
+.secondary-link:hover {
+    background: #edf8f7;
+}
+
+a.button {
+    display: inline-block;
+}
+
+.hero-text .button {
+    margin-right: 10px;
+}
+
+.buttonindex.secondary-link {
+    margin-left: 10px;
+}
+
+/* Product cards in the shop: flex column keeps the button at the bottom of every card */
+.product-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card .price {
+    font-size: 24px;
+    font-weight: bold;
+    color: #102f3f;
+    margin-top: 15px;
+}
+
+.product-card .price small {
+    font-size: 14px;
+    font-weight: normal;
+    color: #66808e;
+}
+
+.product-card .button {
+    margin: auto 18px 0;
+    margin-top: 15px;
+}
+
+.shop-message {
+    position: sticky;
+    bottom: 15px;
+    margin-top: 20px;
+    background: #e9f7f5;
+    border-radius: 8px;
+    padding: 0 15px;
+}
+
+.shop-message:not(:empty) {
+    padding: 12px 15px;
+}
+
+/* Basket table */
+.table-scroll {
+    overflow-x: auto;     /* tables can scroll sideways on phones instead of breaking the page */
+}
+
+.basket-product {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.basket-product img {
+    width: 70px;
+    border-radius: 6px;
+}
+
+.qty {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.qty button {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #b9cbd3;
+    border-radius: 6px;
+    background: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.qty button:hover {
+    border-color: #078a86;
+}
+
+.remove-button {
+    background: none;
+    border: none;
+    color: #b23b30;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.basket-total {
+    text-align: right;
+    font-size: 22px;
+    margin-top: 20px;
+}
+
+.basket-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.confirmation {
+    background: #e9f7f5;
+    border-left: 5px solid #078a86;
+    padding: 20px 25px;
+}
+
+.confirmation h2 {
+    color: #23733d;
+}
+
+/* Login and register forms */
+.auth-form {
+    max-width: 480px;
+}
+
+.form-switch {
+    margin-top: 15px;
+    color: #5d7480;
+}
+
+.form-switch a {
+    color: #078a86;
+    font-weight: bold;
+}
+
+/* Inventory and movement forms: fields side by side, wrapping on small screens */
+.inline-form,
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: flex-end;
+    max-width: none;
+    padding: 0;
+    border: none;
+}
+
+.inline-form label,
+.filters label {
+    flex: 1 1 160px;
+    margin-top: 0;
+}
+
+.filters {
+    margin-bottom: 20px;
+}
+
+.filters label:first-child {
+    flex: 3 1 260px;
+}
+
+select {
+    width: 100%;
+    padding: 11px;
+    margin-top: 6px;
+    border: 1px solid #b9cbd3;
+    border-radius: 6px;
+    background: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.inline-form .button {
+    margin-top: 0;
+}
+
+/* Summary boxes at the top of the Inventory page */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.stat {
+    background: white;
+    border: 1px solid #dce6ea;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.stat span {
+    color: #66808e;
+}
+
+.stat strong {
+    display: block;
+    font-size: 32px;
+    color: #102f3f;
+    margin-top: 8px;
+}
+
+.stat .stat-warning {
+    color: #a45a00;
+}
+
+/* ------------------------------------------------------------
+   Responsive layout for tablets and phones
+   ------------------------------------------------------------ */
+@media(max-width:900px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:750px) {
+    .hero,
+    .video-container,
+    .stock-description {
+        flex-direction: column;
+    }
+
+    .hero-text,
+    .hero-image,
+    .video-text,
+    .video-box,
+    .box {
+        width: 100%;
+    }
+
+    .cards,
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar ul {
+        justify-content: center;
+    }
+
+    .navbar a {
+        padding: 12px 12px;
+    }
+
+    .nav-basket {
+        margin-left: 0;
+    }
+
+    .page-image {
+        width: 100%;
+    }
+
+    .buttonindex.secondary-link {
+        margin-left: 0;
+    }
+}

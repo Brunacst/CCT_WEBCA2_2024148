@@ -10,96 +10,104 @@
 
 <body>
     <!-- Header: logo links back to the home page on every page -->
-    <header> 
+    <header>
         <div class="container">
-            <a class="active" href="index.html"><img src="images/logo.png" alt="ShelfKeeper logo" class="logo"></a>
-            
+            <a href="index.html"><img src="images/logo.png" alt="ShelfKeeper logo" class="logo"></a>
         </div>
-<!-- Navigation menu: same on all pages, "active" highlights the current page (Inventory) -->
-         <nav class="navbar">
+
+        <!-- Navigation menu: same on all pages. Basket count and Login/Logout links are filled in by js/common.js -->
+        <nav class="navbar">
             <div class="container">
                 <ul>
                     <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Plans &amp; Services</a></li>
                     <li><a href="inventory.html" class="active">Inventory</a></li>
                     <li><a href="movements.html">Stock Movements</a></li>
                     <li><a href="contact.html">Contact Us</a></li>
+                    <li class="nav-basket"><a href="basket.html">Basket (<span id="basketCount">0</span>)</a></li>
+                    <li id="accountLinks" class="nav-account"></li>
                 </ul>
             </div>
         </nav>
     </header>
+
     <main>
         <section class="page-heading"><span class="small-title">PRODUCTS / STOCK</span>
             <h1 class="section-header">Inventory</h1>
-            <p class="section-description">All products and their current quantities. Each product has a minimum stock level set by the business, and items at or below that level are marked as Low Stock.</p>
+            <p class="section-description">All products and their current quantities. Each product has a minimum stock
+                level set by the business, and items at or below that level are marked as Low Stock.</p>
         </section>
         <img class="page-image" src="images/inventory3.0.png" alt="Products organised for inventory">
-        <section class="info">
-            <h2>Current Stock</h2>
-            <p class="section-description">Demonstration data for the website prototype.</p>
 
-            <!-- Inventory table: demo data showing product quantities and stock status -->
-            <!-- Status labels use two classes: "status" for the shared style, plus a colour class (in-stock / low-stock / out-of-stock) -->
-            <table>
-                <tr>
-                    <th>Product</th>
-                    <th>Category</th>
-                    <th>Quantity</th>
-                    <th>Status</th>
-                </tr>
-                <tr>
-                    <td>Blue Notebook</td>
-                    <td>Stationery</td>
-                    <td>45</td>
-                    <td class="movement-cell">
-                        <span class="status in-stock">In Stock</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Black Pens</td>
-                    <td>Stationery</td>
-                    <td>12</td>
-                    <td class="movement-cell">
-                        <span class="status in-stock">In Stock</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Paper Rainbow A3</td>
-                    <td>Office</td>
-                    <td>4</td>
-                    <td class="movement-cell">
-                        <span class="status low-stock">Low Stock</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td>USB Cable</td>
-                    <td>Electronics</td>
-                    <td>2</td>
-                    <td class="movement-cell">
-                        <span class="status low-stock">Low Stock</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Whiteboard Markers</td>
-                    <td>Stationery</td>
-                    <td>0</td>
-                    <td class="movement-cell">
-                        <span class="status out-of-stock">Out of Stock</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Document Holder</td>
-                    <td>Office</td>
-                    <td>2</td>
-                    <td class="movement-cell">
-                        <span class="status low-stock">Low Stock</span>
-                    </td>
-                </tr>
-            </table>
+        <!-- Shown when nobody is logged in -->
+        <section class="info hidden" id="loginNotice">
+            <h2>Your inventory is private</h2>
+            <p>Log in to see and manage the products in your ShelfKeeper workspace.</p>
+            <a class="buttonindex" href="login.html?next=inventory.html">Log in</a>
+            <a class="buttonindex secondary-link" href="register.html?next=inventory.html">Create an account</a>
         </section>
+
+        <!-- Shown when the user is logged in. Data comes from GET /api/inventory -->
+        <div class="hidden" id="workspace">
+            <div class="stats">
+                <div class="stat"><span>Total products</span><strong id="statProducts">0</strong></div>
+                <div class="stat"><span>Units in stock</span><strong id="statUnits">0</strong></div>
+                <div class="stat"><span>Need attention</span><strong id="statLow" class="stat-warning">0</strong></div>
+            </div>
+
+            <section class="info">
+                <h2>Current Stock</h2>
+                <div class="filters">
+                    <label for="search">Search products
+                        <input type="search" id="search" placeholder="Name, SKU or category">
+                    </label>
+                    <label for="categoryFilter">Category
+                        <select id="categoryFilter"><option value="">All categories</option></select>
+                    </label>
+                </div>
+
+                <!-- Status labels use the same classes as CA1: in-stock / low-stock / out-of-stock -->
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr><th>Product</th><th>SKU</th><th>Category</th><th>Quantity</th><th>Minimum</th><th>Status</th></tr>
+                        </thead>
+                        <tbody id="inventoryBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="info">
+                <h2>Add a product</h2>
+                <form id="productForm" class="inline-form" novalidate>
+                    <label for="itemName">Product name:
+                        <input type="text" id="itemName" maxlength="60">
+                    </label>
+                    <label for="itemSku">SKU:
+                        <input type="text" id="itemSku" maxlength="20" placeholder="e.g. BN-002">
+                    </label>
+                    <label for="itemCategory">Category:
+                        <input type="text" id="itemCategory" maxlength="30" placeholder="e.g. Stationery">
+                    </label>
+                    <label for="itemQuantity">Quantity:
+                        <input type="number" id="itemQuantity" min="0" value="0">
+                    </label>
+                    <label for="itemMin">Minimum level:
+                        <input type="number" id="itemMin" min="0" value="5">
+                    </label>
+                    <button type="submit" class="button">Save product</button>
+                </form>
+                <p id="productError" class="error"></p>
+                <p id="productSuccess" class="success"></p>
+            </section>
+        </div>
     </main>
-    <footer>
+
+    <footer> <!-- Footer: same on every page -->
         <p>&copy; 2026 ShelfKeeper | Simple stock management for small businesses</p>
     </footer>
+    <script src="js/common.js"></script>
+    <script src="js/inventory.js"></script>
 </body>
 
 </html>

@@ -9,19 +9,23 @@
 </head>
 
 <body>
+    <!-- Header: logo links back to the home page on every page -->
     <header>
         <div class="container">
-            <a class="active" href="index.html"><img src="images/logo.png" alt="ShelfKeeper logo" class="logo"></a>
-
+            <a href="index.html"><img src="images/logo.png" alt="ShelfKeeper logo" class="logo"></a>
         </div>
 
+        <!-- Navigation menu: same on all pages. Basket count and Login/Logout links are filled in by js/common.js -->
         <nav class="navbar">
             <div class="container">
                 <ul>
                     <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Plans &amp; Services</a></li>
                     <li><a href="inventory.html">Inventory</a></li>
                     <li><a href="movements.html">Stock Movements</a></li>
                     <li><a href="contact.html" class="active">Contact Us</a></li>
+                    <li class="nav-basket"><a href="basket.html">Basket (<span id="basketCount">0</span>)</a></li>
+                    <li id="accountLinks" class="nav-account"></li>
                 </ul>
             </div>
         </nav>
@@ -95,9 +99,10 @@
         </div>
     </main>
 
-    <footer>
+    <footer> <!-- Footer: same on every page -->
         <p>&copy; 2026 ShelfKeeper | Simple stock management for small businesses</p>
     </footer>
+    <script src="js/common.js"></script>
     <script src="contact.js"></script>
 </body>
 

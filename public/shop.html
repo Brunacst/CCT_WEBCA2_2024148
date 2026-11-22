@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>ShelfKeeper - Plans &amp; Services</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header: logo links back to the home page on every page -->
+    <header>
+        <div class="container">
+            <a href="index.html"><img src="images/logo.png" alt="ShelfKeeper logo" class="logo"></a>
+        </div>
+
+        <!-- Navigation menu: same on all pages. Basket count and Login/Logout links are filled in by js/common.js -->
+        <nav class="navbar">
+            <div class="container">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html" class="active">Plans &amp; Services</a></li>
+                    <li><a href="inventory.html">Inventory</a></li>
+                    <li><a href="movements.html">Stock Movements</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li class="nav-basket"><a href="basket.html">Basket (<span id="basketCount">0</span>)</a></li>
+                    <li id="accountLinks" class="nav-account"></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-heading">
+            <span class="small-title">PLANS / SERVICES</span>
+            <h1 class="section-header">Plans &amp; Services</h1>
+            <p class="section-description">Choose a monthly plan for the ShelfKeeper software, and add one-off services
+                if you want help getting organised. All prices include VAT.</p>
+        </section>
+
+        <!-- The product cards are created by js/shop.js with data from the database (GET /api/products) -->
+        <section class="info">
+            <h2>Subscription plans</h2>
+            <div class="cards" id="planList"><p>Loading products...</p></div>
+        </section>
+
+        <section class="info">
+            <h2>One-off services</h2>
+            <div class="cards" id="serviceList"></div>
+        </section>
+
+        <p id="shopMessage" class="success shop-message" role="status"></p>
+    </main>
+
+    <footer> <!-- Footer: same on every page -->
+        <p>&copy; 2026 ShelfKeeper | Simple stock management for small businesses</p>
+    </footer>
+    <script src="js/common.js"></script>
+    <script src="js/shop.js"></script>
+</body>
+
+</html>
