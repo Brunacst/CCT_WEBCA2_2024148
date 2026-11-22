@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>ShelfKeeper - Stock Movements</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <a class="active" href="index.html"><img src="images/logo.png" alt="ShelfKeeper logo" class="logo"></a>
+            
+        </div>
+
+         <nav class="navbar">
+            <div class="container">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="inventory.html">Inventory</a></li>                    
+                    <li><a href="movements.html" class="active">Stock Movements</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-heading"><span class="small-title">WORKSPACE / ACTIVITY</span>
+            <h1 class="section-header">Stock Movements</h1>
+            <p class="section-description">A record of goods coming in (deliveries) and going out (sales, use or damage).</p>
+        </section>
+        <img class="page-image" src="images/movements.png" alt="Stock movements">
+        <section class="info">
+            <h2>Recent Activity</h2>
+            <p class="section-description">Demonstration data for the website prototype.</p>
+            <table>
+                <tr>
+                    <th>Date</th>
+                    <th>Product</th>
+                    <th>SKU</th>
+                    <th>Category</th>
+                    <th>Quantity</th>
+                    <th>Movement Type</th>
+                </tr>
+                <tr>
+                    <td>02/10/2026</td>
+                    <td>Spiral Notebook (Pink)</td>
+                    <td>SN-003</td>
+                    <td>Stationery</td>
+                    <td>40</td>
+                      <td class="movement-cell">
+                        <span class="movement-in">In</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>01/10/2026</td>
+                    <td>Multicolour Ballpoint Pens</td>
+                    <td>MB-001</td>
+                    <td>Stationery</td>
+                    <td>5</td>
+                    <td class="movement-cell">
+                        <span class="movement-out">Out</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>30/09/2026</td>
+                    <td>Printer Paper</td>
+                    <td>PP-001</td>
+                    <td>Office</td>
+                    <td>30</td>
+                    <td class="movement-cell">
+                        <span class="movement-in">In</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>30/09/2026</td>
+                    <td>Office Stationery Kit (Purple)</td>
+                    <td>OS-002</td>
+                    <td>Stationery</td>
+                    <td>4</td>                    
+                    <td class="movement-cell">
+                        <span class="movement-out">Out</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>01/10/2026</td>
+                    <td>Toner Cartridge, Black, Single Pack</td>
+                    <td>TC-001</td>
+                    <td>Printer Supplies</td>
+                    <td>6</td>
+                    <td class="movement-cell">
+                        <span class="movement-out">Out</span>
+                    </td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="container stock-description">
+            <div class="box">
+                <h3>Stock In</h3>
+                <p>Products received from suppliers are added to the business stock.</p>
+            </div>
+            <div class="box">
+                <h3>Stock Out</h3>
+                <p>Products sold or used by the business are removed from stock.</p>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 ShelfKeeper | Simple stock management for small businesses</p>
+    </footer>
+</body>
+
+</html>

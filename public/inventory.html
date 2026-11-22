@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>ShelfKeeper - Inventory</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header: logo links back to the home page on every page -->
+    <header> 
+        <div class="container">
+            <a class="active" href="index.html"><img src="images/logo.png" alt="ShelfKeeper logo" class="logo"></a>
+            
+        </div>
+<!-- Navigation menu: same on all pages, "active" highlights the current page (Inventory) -->
+         <nav class="navbar">
+            <div class="container">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="inventory.html" class="active">Inventory</a></li>
+                    <li><a href="movements.html">Stock Movements</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="page-heading"><span class="small-title">PRODUCTS / STOCK</span>
+            <h1 class="section-header">Inventory</h1>
+            <p class="section-description">All products and their current quantities. Each product has a minimum stock level set by the business, and items at or below that level are marked as Low Stock.</p>
+        </section>
+        <img class="page-image" src="images/inventory3.0.png" alt="Products organised for inventory">
+        <section class="info">
+            <h2>Current Stock</h2>
+            <p class="section-description">Demonstration data for the website prototype.</p>
+
+            <!-- Inventory table: demo data showing product quantities and stock status -->
+            <!-- Status labels use two classes: "status" for the shared style, plus a colour class (in-stock / low-stock / out-of-stock) -->
+            <table>
+                <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Quantity</th>
+                    <th>Status</th>
+                </tr>
+                <tr>
+                    <td>Blue Notebook</td>
+                    <td>Stationery</td>
+                    <td>45</td>
+                    <td class="movement-cell">
+                        <span class="status in-stock">In Stock</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Black Pens</td>
+                    <td>Stationery</td>
+                    <td>12</td>
+                    <td class="movement-cell">
+                        <span class="status in-stock">In Stock</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Paper Rainbow A3</td>
+                    <td>Office</td>
+                    <td>4</td>
+                    <td class="movement-cell">
+                        <span class="status low-stock">Low Stock</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>USB Cable</td>
+                    <td>Electronics</td>
+                    <td>2</td>
+                    <td class="movement-cell">
+                        <span class="status low-stock">Low Stock</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Whiteboard Markers</td>
+                    <td>Stationery</td>
+                    <td>0</td>
+                    <td class="movement-cell">
+                        <span class="status out-of-stock">Out of Stock</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Document Holder</td>
+                    <td>Office</td>
+                    <td>2</td>
+                    <td class="movement-cell">
+                        <span class="status low-stock">Low Stock</span>
+                    </td>
+                </tr>
+            </table>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 ShelfKeeper | Simple stock management for small businesses</p>
+    </footer>
+</body>
+
+</html>

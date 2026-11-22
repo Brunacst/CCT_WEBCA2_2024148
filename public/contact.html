@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>ShelfKeeper - Contact Us</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <a class="active" href="index.html"><img src="images/logo.png" alt="ShelfKeeper logo" class="logo"></a>
+
+        </div>
+
+        <nav class="navbar">
+            <div class="container">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="inventory.html">Inventory</a></li>
+                    <li><a href="movements.html">Stock Movements</a></li>
+                    <li><a href="contact.html" class="active">Contact Us</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+
+        <section>
+            <div class="section-header">
+                <span class="small-title">GET IN TOUCH</span>
+                <h1 class="section-header">Contact Us</h1>
+                <p class="section-description">Have a question about ShelfKeeper or our inventory setup service?
+                    Complete the form below.</p>
+            </div>
+        </section>
+
+        <div class="two-column">
+
+            <div class="panel contact-form">
+                <form id="contactForm" novalidate>
+
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name">
+                    <span id="nameError" class="error"></span>
+
+                    <label for="phone">Phone:</label>
+                    <input type="text" id="phone" name="phone" inputmode="numeric">
+                    <span id="phoneError" class="error"></span>
+
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email">
+                    <span id="emailError" class="error"></span>
+
+                    <label for="query">Query:</label>
+                    <textarea id="query" name="query"></textarea>
+                    <span id="queryError" class="error"></span>
+
+                    <button type="submit" class="button">Send Query</button>
+
+                    <p id="successMessage" class="success"></p>
+
+                </form>
+
+            </div>
+
+            <div class="panel contact-details">
+                <h3>Other ways to reach us</h3>
+
+                <div class="contact-info">
+                    <div>
+                        <p>Phone</p>
+                        <span>01 555 1234</span>
+                    </div>
+
+                    <div>
+                        <p>Email</p>
+                        <span>helloworld@shelfkeeper.ie</span>
+                    </div>
+
+                    <div>
+                        <p>Office</p>
+                        <span>Dublin 1, Ireland</span>
+                    </div>
+
+                    <div>
+                        <p>Hours</p>
+                        <span>Monday to Friday, 9:00 to 17:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ShelfKeeper | Simple stock management for small businesses</p>
+    </footer>
+    <script src="contact.js"></script>
+</body>
+
+</html>
