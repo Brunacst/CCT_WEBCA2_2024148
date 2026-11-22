@@ -18,15 +18,30 @@ function esc(value) {
     });
 }
 
+const SERVER_MESSAGE = 'Cannot reach the server. Run "npm start" and open http://localhost:3000';
+
 // Send JSON to the server and return { ok, data }
 async function sendJSON(url, method, body) {
-    const response = await fetch(url, {
-        method: method,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-    });
-    const data = await response.json();
-    return { ok: response.ok, data: data };
+    try {
+        const response = await fetch(url, {
+            method: method,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+        });
+        const data = await response.json();
+        return { ok: response.ok, data: data };
+    } catch (error) {
+        // The page was opened without the Node.js server (e.g. double-clicking the HTML file)
+        return { ok: false, data: { error: SERVER_MESSAGE } };
+    }
+}
+
+// Warning bar at the top of the page when the server is not running
+function showServerWarning() {
+    const bar = document.createElement('p');
+    bar.className = 'server-warning';
+    bar.textContent = SERVER_MESSAGE;
+    document.body.prepend(bar);
 }
 
 // ------------------------------------------------------------
@@ -101,7 +116,10 @@ function updateBasketCount() {
 const currentUser = fetch('/api/me')
     .then(function (response) { return response.json(); })
     .then(function (data) { return data.user; })
-    .catch(function () { return null; });
+    .catch(function () {
+        showServerWarning();
+        return null;
+    });
 
 async function setupAccountLinks() {
     const area = document.getElementById('accountLinks');

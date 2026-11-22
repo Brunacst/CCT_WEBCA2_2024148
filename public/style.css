@@ -847,3 +847,12 @@ select {
         margin-left: 0;
     }
 }
+
+/* Shown by js/common.js when the page is opened without the Node.js server */
+.server-warning {
+    background: #fff0d9;
+    color: #a45a00;
+    font-weight: bold;
+    text-align: center;
+    padding: 12px;
+}
