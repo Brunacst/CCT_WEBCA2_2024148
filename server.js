@@ -1,264 +1,302 @@
 // server.js
-// The Node.js + Express back end for ShelfKeeper.
-// - Serves the website files from the "public" folder
-// - Provides a JSON API that the front-end JavaScript calls with fetch()
-// Start it with:  npm start   and open  http://localhost:3000
+// The Node.js + Express back end (server) of ShelfKeeper.
+// What it does:
+//   - Sends the website files (HTML, CSS, JavaScript, images) from the "public" folder
+//   - Receives the requests that the browser sends with fetch()
+//   - Reads and writes the MySQL database (users, products, orders)
+// How to start it (in the VS Code terminal):  node server.js
+// Then open in Chrome:  http://localhost:3000
 
-const express = require('express');
-const session = require('express-session');
-const bcrypt = require('bcryptjs');
-const path = require('path');
-const { db, addSampleInventory } = require('./database');
 
+// ============================================================
+// IMPORTS AND SETUP
+// ============================================================
+
+// express = the web framework (NodeJS First Class)
+const express = require("express");
+// express-session = remembers who is logged in (needed for the checkout)
+const session = require("express-session");
+// crypto = built into Node.js, used to hash the passwords (User Registration & Login class)
+const crypto = require("crypto");
+
+// The MySQL connection, created in database.js
+const db = require("./database");
+
+// Create the Express application
 const app = express();
-const PORT = 3000;
 
-// ------------------------------------------------------------
-// Middleware (code that runs before every route)
-// ------------------------------------------------------------
-app.use(express.json());                                   // read JSON sent by fetch()
-app.use(express.static(path.join(__dirname, 'public')));   // serve HTML, CSS, JS and images
+// Allow Express to read the JSON that the browser sends (req.body)
+app.use(express.json());
 
-// Sessions: after login the server remembers who the user is (using a cookie)
+// Send the files of the "public" folder (index.html, style.css, js/..., images/...)
+// __dirname = the folder where server.js is
+app.use(express.static(__dirname + "/public"));
+
+// Session: after login, the server saves the user id in a session (using a cookie),
+// so on the next requests it knows who is logged in and who is placing the order.
 app.use(session({
-    secret: 'shelfkeeper-ca2-secret',
-    resave: false,
-    saveUninitialized: false,
-    cookie: { maxAge: 1000 * 60 * 60 * 2 }                 // 2 hours
+    secret: process.env.SESSION_SECRET,   // secret text from the .env file
+    resave: false,                        // do not save the session again if nothing changed
+    saveUninitialized: false              // only create a session after login
 }));
 
-// Protects routes that need a logged-in user
-function requireLogin(req, res, next) {
-    if (!req.session.userId) {
-        return res.status(401).json({ error: 'Please log in first.' });
+// Connect to MySQL first. The server only starts if the connection works.
+db.connect(function(error) {
+    if (error) {
+        console.log("Database connection failed:", error.message);
+        return;
     }
-    next();
+    console.log("MySQL connected successfully");
+
+    // Start the server on port 3000
+    app.listen(3000, function() {
+        console.log("Server running at http://localhost:3000");
+    });
+});
+
+// Turn a password into a hash, using a salt (random text).
+// scryptSync is a slow hash on purpose, so it is hard to guess passwords.
+// Same function as the "User Registration & Login" class.
+function hashPassword(password, salt) {
+    return crypto.scryptSync(password, salt, 64).toString("hex");
 }
 
-// Same simple rules used in the browser (validation is checked on both sides)
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const namePattern = /^[A-Za-zÀ-ÿ' -]+$/;
 
 // ============================================================
-// 1. Registration, login and logout
+// 1. REGISTRATION - POST /register  (called by js/auth.js)
 // ============================================================
+app.post("/register", function(req, res) {
+    // Take name, email and password from the JSON sent by the browser
+    let { name, email, password } = req.body || {};
 
-// Register a new user: validate, hash the password, INSERT into the users table
-app.post('/api/register', (req, res) => {
-    const name = (req.body.name || '').trim();
-    const email = (req.body.email || '').trim().toLowerCase();
-    const password = req.body.password || '';
-
-    if (!name || !namePattern.test(name)) {
-        return res.status(400).json({ error: 'Please enter a valid name (letters and spaces only).' });
-    }
-    if (!emailPattern.test(email)) {
-        return res.status(400).json({ error: 'Please enter a valid email address.' });
-    }
-    if (password.length < 8) {
-        return res.status(400).json({ error: 'Password must have at least 8 characters.' });
-    }
-
-    // Check that the email is not already registered
-    const existing = db.prepare('SELECT id FROM users WHERE email = ?').get(email);
-    if (existing) {
-        return res.status(409).json({ error: 'An account with this email already exists.' });
+    // Validate again on the server (the browser checks can be skipped)
+    if (typeof name !== "string" ||
+        typeof email !== "string" ||
+        typeof password !== "string" ||
+        name.trim() === "" ||
+        email.trim() === "" ||
+        password.length < 8) {
+        // 400 = Bad Request (invalid data)
+        return res.status(400).json({
+            message: "Enter valid details and a password of at least 8 characters."
+        });
     }
 
-    // bcrypt turns the password into a hash (10 = salt rounds). The real password is never saved.
-    const passwordHash = bcrypt.hashSync(password, 10);
+    name = name.trim();
+    email = email.trim().toLowerCase();   // save emails in lower case
 
-    const result = db.prepare('INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)')
-        .run(name, email, passwordHash);
-    const userId = Number(result.lastInsertRowid);
+    // Create a random salt and hash the password.
+    // We save "salt:hash" in the database, NEVER the real password.
+    let salt = crypto.randomBytes(16).toString("hex");
+    let hashedPassword = salt + ":" + hashPassword(password, salt);
 
-    addSampleInventory(userId);   // give the new customer some example stock
+    // INSERT the new user. The ? are placeholders: they protect against SQL injection.
+    let sql = "INSERT INTO users (name, email, password) VALUES (?, ?, ?)";
+    db.query(sql, [name, email, hashedPassword], function(error, result) {
+        if (error) {
+            // ER_DUP_ENTRY = this email already exists (the email column is UNIQUE)
+            if (error.code === "ER_DUP_ENTRY") {
+                // 409 = Conflict
+                return res.status(409).json({ message: "An account with this email already exists." });
+            }
+            // 500 = server or database error
+            return res.status(500).json({ message: "Registration failed." });
+        }
 
-    // Log the user in straight away
-    req.session.userId = userId;
-    req.session.userName = name;
-    res.status(201).json({ message: 'Account created.', user: { id: userId, name } });
+        // Log the new user in straight away.
+        // result.insertId = the id that MySQL gave to the new user.
+        req.session.userId = result.insertId;
+        req.session.userName = name;
+        res.json({ message: "Registration successful! Welcome " + name });
+    });
 });
 
-// Login: find the user by email and compare the password with the stored hash
-app.post('/api/login', (req, res) => {
-    const email = (req.body.email || '').trim().toLowerCase();
-    const password = req.body.password || '';
 
-    const user = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
+// ============================================================
+// 2. LOGIN - POST /login  (called by js/auth.js)
+// ============================================================
+app.post("/login", function(req, res) {
+    let { email, password } = req.body || {};
 
-    // Same message for "wrong email" and "wrong password" so we do not reveal which emails exist
-    if (!user || !bcrypt.compareSync(password, user.password_hash)) {
-        return res.status(401).json({ error: 'Incorrect email or password.' });
+    // Both fields are required
+    if (typeof email !== "string" ||
+        typeof password !== "string" ||
+        email.trim() === "" || password === "") {
+        return res.status(400).json({ message: "Please enter email and password." });
     }
 
-    req.session.userId = user.id;
-    req.session.userName = user.name;
-    res.json({ message: 'Logged in.', user: { id: user.id, name: user.name } });
+    email = email.trim().toLowerCase();
+
+    // SELECT the user with this email
+    let sql = "SELECT * FROM users WHERE email = ?";
+    db.query(sql, [email], function(error, results) {
+        if (error) {
+            return res.status(500).json({ message: "Login failed." });
+        }
+
+        // No user with this email. 401 = Unauthorized.
+        // We use the same message for "wrong email" and "wrong password",
+        // so nobody can find out which emails are registered.
+        if (results.length === 0) {
+            return res.status(401).json({ message: "Invalid email or password." });
+        }
+
+        // The saved password looks like "salt:hash". split(":") separates the two parts.
+        let user = results[0];
+        let parts = user.password.split(":");
+        let salt = parts[0];
+        let storedHash = parts[1];
+
+        // Hash the password typed now, with the SAME salt, and compare the two hashes
+        let enteredHash = hashPassword(password, salt);
+        let storedBuffer = Buffer.from(storedHash, "hex");
+        let enteredBuffer = Buffer.from(enteredHash, "hex");
+        let passwordMatches =
+            storedBuffer.length === enteredBuffer.length &&
+            crypto.timingSafeEqual(storedBuffer, enteredBuffer);   // safe comparison
+
+        if (!passwordMatches) {
+            return res.status(401).json({ message: "Invalid email or password." });
+        }
+
+        // Password correct: remember the user in the session
+        req.session.userId = user.id;
+        req.session.userName = user.name;
+        res.json({ message: "Login successful! Welcome " + user.name });
+    });
 });
 
-app.post('/api/logout', (req, res) => {
-    req.session.destroy(() => res.json({ message: 'Logged out.' }));
+
+// ============================================================
+// 3. LOGOUT - POST /logout  (called by the Logout link, js/common.js)
+// ============================================================
+app.post("/logout", function(req, res) {
+    // Delete the session: the server forgets the user
+    req.session.destroy(function() {
+        res.json({ message: "Logged out." });
+    });
 });
 
-// Tells the front end who is logged in (used by the navigation bar)
-app.get('/api/me', (req, res) => {
-    if (!req.session.userId) return res.json({ user: null });
+
+// ============================================================
+// 4. WHO IS LOGGED IN? - GET /me  (used by the menu and the checkout)
+// ============================================================
+app.get("/me", function(req, res) {
+    // No user id in the session = nobody is logged in
+    if (!req.session.userId) {
+        return res.json({ user: null });
+    }
     res.json({ user: { id: req.session.userId, name: req.session.userName } });
 });
 
-// ============================================================
-// 2. Product catalogue (SELECT from the products table)
-// ============================================================
-app.get('/api/products', (req, res) => {
-    const products = db.prepare('SELECT * FROM products ORDER BY type, price').all();
-    res.json(products);
-});
-
-app.get('/api/products/:id', (req, res) => {
-    const product = db.prepare('SELECT * FROM products WHERE id = ?').get(req.params.id);
-    if (!product) return res.status(404).json({ error: 'Product not found.' });
-    res.json(product);
-});
 
 // ============================================================
-// 3. Checkout: save the order and its items
+// 5. PRODUCT CATALOGUE - GET /products  (used by the shop, basket and checkout)
 // ============================================================
-app.post('/api/orders', requireLogin, (req, res) => {
-    const items = Array.isArray(req.body.items) ? req.body.items : [];
-    if (items.length === 0) {
-        return res.status(400).json({ error: 'Your basket is empty.' });
-    }
-
-    // Prices are read from the database, not from the browser, so they cannot be changed by the user
-    const findProduct = db.prepare('SELECT id, name, price FROM products WHERE id = ?');
-    const lines = [];
-    let total = 0;
-
-    for (const item of items) {
-        const product = findProduct.get(item.id);
-        const quantity = parseInt(item.quantity, 10);
-        if (!product || !(quantity >= 1 && quantity <= 99)) {
-            return res.status(400).json({ error: 'Your basket contains an invalid item.' });
+app.get("/products", function(req, res) {
+    // SELECT all the products. ORDER BY: plans first, then services, cheapest first.
+    let sql = "SELECT * FROM products ORDER BY type, price";
+    db.query(sql, function(error, results) {
+        if (error) {
+            return res.status(500).json({ message: "Products could not be loaded." });
         }
-        lines.push({ product, quantity });
-        total += product.price * quantity;
+        // Send the list of products to the browser as JSON
+        res.json(results);
+    });
+});
+
+
+// ============================================================
+// 6. CHECKOUT - POST /orders  (called by js/checkout.js)
+// Saves the order in the "orders" table and its products in "order_items"
+// ============================================================
+app.post("/orders", function(req, res) {
+    // Only logged-in users can place an order
+    if (!req.session.userId) {
+        return res.status(401).json({ message: "Please log in first." });
     }
 
-    // Transaction: either the order AND all its items are saved, or nothing is saved
-    db.exec('BEGIN');
-    try {
-        const order = db.prepare('INSERT INTO orders (user_id, total) VALUES (?, ?)')
-            .run(req.session.userId, total);
-        const orderId = Number(order.lastInsertRowid);
+    // The basket sent by the browser: a list of { id, quantity }
+    let basket = req.body.items;
+    if (!basket || basket.length === 0) {
+        return res.status(400).json({ message: "Your basket is empty." });
+    }
 
-        const insertLine = db.prepare(
-            'INSERT INTO order_items (order_id, product_id, quantity, price) VALUES (?, ?, ?, ?)');
-        for (const line of lines) {
-            insertLine.run(orderId, line.product.id, line.quantity, line.product.price);
+    // Read the REAL prices from the database.
+    // The browser only sends ids and quantities, so nobody can change a price.
+    let sql = "SELECT id, price FROM products";
+    db.query(sql, function(error, products) {
+        if (error) {
+            return res.status(500).json({ message: "The order could not be saved." });
         }
-        db.exec('COMMIT');
 
-        res.status(201).json({ message: 'Order placed.', orderId, total });
-    } catch (error) {
-        db.exec('ROLLBACK');
-        res.status(500).json({ error: 'The order could not be saved. Please try again.' });
-    }
+        let total = 0;
+        let orderLines = [];   // each line: [product id, quantity, price]
+
+        for (let i = 0; i < basket.length; i++) {
+            // Find this basket product in the list from the database
+            let product = null;
+            for (let j = 0; j < products.length; j++) {
+                if (products[j].id === basket[i].id) {
+                    product = products[j];
+                }
+            }
+            let quantity = parseInt(basket[i].quantity);
+
+            // Product does not exist or quantity is not 1 or more: reject the order
+            if (product === null || !(quantity >= 1)) {
+                return res.status(400).json({ message: "Your basket contains an invalid item." });
+            }
+
+            total = total + product.price * quantity;
+            orderLines.push([product.id, quantity, product.price]);
+        }
+
+        // 1st INSERT: the order (who bought it and the total)
+        let orderSql = "INSERT INTO orders (user_id, total) VALUES (?, ?)";
+        db.query(orderSql, [req.session.userId, total], function(error, result) {
+            if (error) {
+                return res.status(500).json({ message: "The order could not be saved." });
+            }
+
+            // result.insertId = the number of the order that was just created
+            let orderId = result.insertId;
+
+            // Prepare one row for each product: [order id, product id, quantity, price]
+            let rows = [];
+            for (let i = 0; i < orderLines.length; i++) {
+                rows.push([orderId, orderLines[i][0], orderLines[i][1], orderLines[i][2]]);
+            }
+
+            // 2nd INSERT: all the products of the order.
+            // "VALUES ?" with a list of rows inserts all the rows in one query.
+            let itemsSql = "INSERT INTO order_items (order_id, product_id, quantity, price) VALUES ?";
+            db.query(itemsSql, [rows], function(error) {
+                if (error) {
+                    return res.status(500).json({ message: "The order could not be saved." });
+                }
+                // Send the order number and the total back to the browser
+                res.json({ message: "Order placed.", orderId: orderId, total: total });
+            });
+        });
+    });
 });
 
-// The logged-in user's previous orders (shown on the checkout page)
-app.get('/api/orders', requireLogin, (req, res) => {
-    const orders = db.prepare(`
-        SELECT orders.id, orders.total, orders.created_at,
-               GROUP_CONCAT(order_items.quantity || ' x ' || products.name, ', ') AS items
-        FROM orders
-        JOIN order_items ON order_items.order_id = orders.id
-        JOIN products    ON products.id = order_items.product_id
-        WHERE orders.user_id = ?
-        GROUP BY orders.id
-        ORDER BY orders.id DESC
-    `).all(req.session.userId);
-    res.json(orders);
-});
 
 // ============================================================
-// 4. Inventory tool (each user only sees their own items)
+// 7. MY ORDERS - GET /orders  (the "Your orders" table on the checkout page)
 // ============================================================
-app.get('/api/inventory', requireLogin, (req, res) => {
-    const items = db.prepare('SELECT * FROM inventory_items WHERE user_id = ? ORDER BY name')
-        .all(req.session.userId);
-    res.json(items);
-});
-
-app.post('/api/inventory', requireLogin, (req, res) => {
-    const name = (req.body.name || '').trim();
-    const sku = (req.body.sku || '').trim().toUpperCase();
-    const category = (req.body.category || '').trim();
-    const quantity = parseInt(req.body.quantity, 10);
-    const minLevel = parseInt(req.body.minLevel, 10);
-
-    if (!name || !sku || !category) {
-        return res.status(400).json({ error: 'Please fill in name, SKU and category.' });
-    }
-    if (!(quantity >= 0) || !(minLevel >= 0)) {
-        return res.status(400).json({ error: 'Quantity and minimum must be 0 or more.' });
+app.get("/orders", function(req, res) {
+    if (!req.session.userId) {
+        return res.status(401).json({ message: "Please log in first." });
     }
 
-    const result = db.prepare(`
-        INSERT INTO inventory_items (user_id, name, sku, category, quantity, min_level)
-        VALUES (?, ?, ?, ?, ?, ?)
-    `).run(req.session.userId, name, sku, category, quantity, minLevel);
-
-    res.status(201).json({ message: 'Product added.', id: Number(result.lastInsertRowid) });
-});
-
-// ============================================================
-// 5. Stock movements (stock in / stock out)
-// ============================================================
-app.get('/api/movements', requireLogin, (req, res) => {
-    const movements = db.prepare(`
-        SELECT movements.*, inventory_items.name AS item_name, inventory_items.sku
-        FROM movements
-        JOIN inventory_items ON inventory_items.id = movements.item_id
-        WHERE movements.user_id = ?
-        ORDER BY movements.id DESC
-    `).all(req.session.userId);
-    res.json(movements);
-});
-
-app.post('/api/movements', requireLogin, (req, res) => {
-    const itemId = parseInt(req.body.itemId, 10);
-    const type = req.body.type;
-    const quantity = parseInt(req.body.quantity, 10);
-    const note = (req.body.note || '').trim();
-
-    // The item must belong to the logged-in user
-    const item = db.prepare('SELECT * FROM inventory_items WHERE id = ? AND user_id = ?')
-        .get(itemId, req.session.userId);
-
-    if (!item) return res.status(400).json({ error: 'Please choose a product.' });
-    if (type !== 'in' && type !== 'out') return res.status(400).json({ error: 'Please choose stock in or stock out.' });
-    if (!(quantity >= 1)) return res.status(400).json({ error: 'Quantity must be at least 1.' });
-    if (type === 'out' && quantity > item.quantity) {
-        return res.status(400).json({ error: `Only ${item.quantity} in stock. You cannot remove ${quantity}.` });
-    }
-
-    const newQuantity = type === 'in' ? item.quantity + quantity : item.quantity - quantity;
-
-    // Save the movement AND update the product quantity together
-    db.exec('BEGIN');
-    try {
-        db.prepare('INSERT INTO movements (user_id, item_id, type, quantity, note) VALUES (?, ?, ?, ?, ?)')
-            .run(req.session.userId, itemId, type, quantity, note);
-        db.prepare('UPDATE inventory_items SET quantity = ? WHERE id = ?').run(newQuantity, itemId);
-        db.exec('COMMIT');
-        res.status(201).json({ message: 'Movement saved.', newQuantity });
-    } catch (error) {
-        db.exec('ROLLBACK');
-        res.status(500).json({ error: 'The movement could not be saved.' });
-    }
-});
-
-app.listen(PORT, () => {
-    console.log(`ShelfKeeper is running on http://localhost:${PORT}`);
+    // SELECT only the orders of the logged-in user, newest first
+    let sql = "SELECT id, total, created_at FROM orders WHERE user_id = ? ORDER BY id DESC";
+    db.query(sql, [req.session.userId], function(error, results) {
+        if (error) {
+            return res.status(500).json({ message: "Orders could not be loaded." });
+        }
+        res.json(results);
+    });
 });
