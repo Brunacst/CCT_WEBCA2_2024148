@@ -32,14 +32,17 @@
     </header>
 
     <main>
+        <!-- Page title -->
         <section class="page-heading">
             <span class="small-title">SHOP / BASKET</span>
             <h1 class="section-header">Your basket</h1>
             <p class="section-description">Check the plans and services you selected before going to checkout.</p>
         </section>
 
+        <!-- SHOPPING BASKET
+             This <div> is filled by js/basket.js with a table of the products in the basket,
+             the + / − / Remove buttons and the total price. -->
         <section class="info">
-            <!-- Filled in by js/basket.js -->
             <div id="basketArea"><p>Loading your basket...</p></div>
         </section>
     </main>
@@ -47,6 +50,7 @@
     <footer> <!-- Footer: same on every page -->
         <p>&copy; 2026 ShelfKeeper | Simple stock management for small businesses</p>
     </footer>
+    <!-- Scripts: common.js first (basket + Login/Logout links in the menu), then the script of this page (if it has one) -->
     <script src="js/common.js"></script>
     <script src="js/basket.js"></script>
 </body>

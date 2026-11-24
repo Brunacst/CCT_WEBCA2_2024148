@@ -32,17 +32,22 @@
     </header>
 
     <main>
+        <!-- Page title -->
         <section class="page-heading">
             <span class="small-title">SHOP / CHECKOUT</span>
             <h1 class="section-header">Checkout</h1>
             <p class="section-description">Review your order and place it. This is a demo shop, so no payment is taken.</p>
         </section>
 
+        <!-- CHECKOUT
+             js/checkout.js shows here: the order summary and the "Place order" button,
+             then the confirmation message after the order is saved in the database. -->
         <section class="info">
-            <!-- Filled in by js/checkout.js: order summary, or a confirmation message after ordering -->
             <div id="checkoutArea"><p>Loading...</p></div>
         </section>
 
+        <!-- The user's previous orders. It starts hidden (class="hidden")
+             and js/checkout.js shows it when the user has orders. -->
         <section class="info hidden" id="ordersSection">
             <h2>Your orders</h2>
             <div id="ordersArea"></div>
@@ -52,6 +57,7 @@
     <footer> <!-- Footer: same on every page -->
         <p>&copy; 2026 ShelfKeeper | Simple stock management for small businesses</p>
     </footer>
+    <!-- Scripts: common.js first (basket + Login/Logout links in the menu), then the script of this page (if it has one) -->
     <script src="js/common.js"></script>
     <script src="js/checkout.js"></script>
 </body>

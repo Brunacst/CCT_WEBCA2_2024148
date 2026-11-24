@@ -34,63 +34,72 @@
     <main>
         <section class="page-heading"><span class="small-title">WORKSPACE / ACTIVITY</span>
             <h1 class="section-header">Stock Movements</h1>
-            <p class="section-description">A record of goods coming in (deliveries) and going out (sales, use or damage).
-                The product quantity is updated straight away.</p>
+            <p class="section-description">A record of goods coming in (deliveries) and going out (sales, use or damage).</p>
         </section>
         <img class="page-image" src="images/movements.png" alt="Stock movements">
 
-        <section class="info hidden" id="loginNotice">
-            <h2>Your stock movements are private</h2>
-            <p>Log in to record deliveries and sales for your products.</p>
-            <a class="buttonindex" href="login.html?next=movements.html">Log in</a>
-            <a class="buttonindex secondary-link" href="register.html?next=movements.html">Create an account</a>
+        <!-- Demonstration table from CA1 (fixed HTML, not from the database) -->
+        <section class="info">
+            <h2>Recent Activity</h2>
+            <p class="section-description">Demonstration data for the website prototype.</p>
+            <div class="table-scroll">
+                <table>
+                    <tr>
+                        <th>Date</th>
+                        <th>Product</th>
+                        <th>SKU</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Movement Type</th>
+                    </tr>
+                    <tr>
+                        <td>02/10/2026</td>
+                        <td>Spiral Notebook (Pink)</td>
+                        <td>SN-003</td>
+                        <td>Stationery</td>
+                        <td>40</td>
+                        <td class="movement-cell"><span class="movement-in">In</span></td>
+                    </tr>
+                    <tr>
+                        <td>01/10/2026</td>
+                        <td>Multicolour Ballpoint Pens</td>
+                        <td>MB-001</td>
+                        <td>Stationery</td>
+                        <td>5</td>
+                        <td class="movement-cell"><span class="movement-out">Out</span></td>
+                    </tr>
+                    <tr>
+                        <td>01/10/2026</td>
+                        <td>Toner Cartridge, Black, Single Pack</td>
+                        <td>TC-001</td>
+                        <td>Printer Supplies</td>
+                        <td>6</td>
+                        <td class="movement-cell"><span class="movement-out">Out</span></td>
+                    </tr>
+                    <tr>
+                        <td>30/09/2026</td>
+                        <td>Printer Paper</td>
+                        <td>PP-001</td>
+                        <td>Office</td>
+                        <td>30</td>
+                        <td class="movement-cell"><span class="movement-in">In</span></td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="highlight">
+                <strong>Want to use it for your business?</strong> Choose a ShelfKeeper plan to record your own deliveries and sales.
+            </div>
+            <a class="buttonindex" href="shop.html">See Plans &amp; Prices</a>
         </section>
-
-        <div class="hidden" id="workspace">
-            <section class="info">
-                <h2>Record a movement</h2>
-                <form id="movementForm" class="inline-form" novalidate>
-                    <label for="movementItem">Product:
-                        <select id="movementItem"><option value="">Choose a product</option></select>
-                    </label>
-                    <label for="movementType">Type:
-                        <select id="movementType">
-                            <option value="in">Stock in</option>
-                            <option value="out">Stock out</option>
-                        </select>
-                    </label>
-                    <label for="movementQuantity">Quantity:
-                        <input type="number" id="movementQuantity" min="1">
-                    </label>
-                    <label for="movementNote">Note (optional):
-                        <input type="text" id="movementNote" maxlength="80" placeholder="e.g. Delivery from supplier">
-                    </label>
-                    <button type="submit" class="button">Save movement</button>
-                </form>
-                <p id="movementError" class="error"></p>
-                <p id="movementSuccess" class="success"></p>
-            </section>
-
-            <section class="info">
-                <h2>Recent Activity</h2>
-                <div class="table-scroll">
-                    <table>
-                        <thead>
-                            <tr><th>Date</th><th>Product</th><th>SKU</th><th>Quantity</th><th>Note</th><th>Movement Type</th></tr>
-                        </thead>
-                        <tbody id="movementBody"></tbody>
-                    </table>
-                </div>
-            </section>
-        </div>
 
         <section class="container stock-description">
             <div class="box">
-                <h3>Stock In</h3>
+                <h3>Movement Type - In</h3>
                 <p>Products received from suppliers are added to the business stock.</p>
             </div>
             <div class="box">
-                <h3>Stock Out</h3>
+                <h3>Movement Type - Out</h3>
                 <p>Products sold or used by the business are removed from stock.</p>
             </div>
         </section>
@@ -99,8 +108,8 @@
     <footer> <!-- Footer: same on every page -->
         <p>&copy; 2026 ShelfKeeper | Simple stock management for small businesses</p>
     </footer>
+    <!-- Scripts: common.js first (basket + Login/Logout links in the menu), then the script of this page (if it has one) -->
     <script src="js/common.js"></script>
-    <script src="js/movements.js"></script>
 </body>
 
 </html>

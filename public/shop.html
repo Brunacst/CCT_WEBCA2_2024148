@@ -32,6 +32,7 @@
     </header>
 
     <main>
+        <!-- Page title -->
         <section class="page-heading">
             <span class="small-title">PLANS / SERVICES</span>
             <h1 class="section-header">Plans &amp; Services</h1>
@@ -39,23 +40,30 @@
                 if you want help getting organised. All prices include VAT.</p>
         </section>
 
-        <!-- The product cards are created by js/shop.js with data from the database (GET /api/products) -->
+        <!-- PRODUCT CATALOGUE
+             The two <div> below start empty. js/shop.js gets the products from the database
+             (GET /products in server.js) and creates one card for each product inside them. -->
+
+        <!-- Section 1: the 3 monthly plans (products with type = 'plan') -->
         <section class="info">
             <h2>Subscription plans</h2>
             <div class="cards" id="planList"><p>Loading products...</p></div>
         </section>
 
+        <!-- Section 2: the 3 one-off services (products with type = 'service') -->
         <section class="info">
             <h2>One-off services</h2>
             <div class="cards" id="serviceList"></div>
         </section>
 
-        <p id="shopMessage" class="success shop-message" role="status"></p>
+        <!-- "Product added to your basket." message, written by js/shop.js -->
+        <p id="shopMessage" class="success shop-message"></p>
     </main>
 
     <footer> <!-- Footer: same on every page -->
         <p>&copy; 2026 ShelfKeeper | Simple stock management for small businesses</p>
     </footer>
+    <!-- Scripts: common.js first (basket + Login/Logout links in the menu), then the script of this page (if it has one) -->
     <script src="js/common.js"></script>
     <script src="js/shop.js"></script>
 </body>

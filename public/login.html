@@ -32,12 +32,16 @@
     </header>
 
     <main>
+        <!-- Page title -->
         <section class="page-heading">
             <span class="small-title">YOUR ACCOUNT</span>
             <h1 class="section-header">Log in</h1>
-            <p class="section-description">Log in to check out and to use your Inventory and Stock Movements.</p>
+            <p class="section-description">Log in to buy a ShelfKeeper plan or service.</p>
         </section>
 
+        <!-- LOGIN FORM
+             novalidate = the browser's own messages are turned off, js/auth.js shows our messages.
+             Each <span class="error"> shows the error message of the field above it. -->
         <form id="loginForm" class="auth-form" novalidate>
             <label for="email">Email:</label>
             <input type="email" id="email" name="email" autocomplete="email">
@@ -48,15 +52,18 @@
             <span id="passwordError" class="error"></span>
 
             <button type="submit" class="button">Log in</button>
+
+            <!-- Message from the server, e.g. "Invalid email or password." -->
             <p id="formMessage" class="error"></p>
 
-            <p class="form-switch">New to ShelfKeeper? <a class="keep-next" href="register.html">Create an account</a></p>
+            <p class="form-switch">New to ShelfKeeper? <a href="register.html">Create an account</a></p>
         </form>
     </main>
 
     <footer> <!-- Footer: same on every page -->
         <p>&copy; 2026 ShelfKeeper | Simple stock management for small businesses</p>
     </footer>
+    <!-- Scripts: common.js first (basket + Login/Logout links in the menu), then the script of this page (if it has one) -->
     <script src="js/common.js"></script>
     <script src="js/auth.js"></script>
 </body>
