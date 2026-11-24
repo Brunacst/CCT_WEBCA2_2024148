@@ -295,12 +295,14 @@ a.card {
     line-height: 1.6;
 }
 
+/* Banner image on the Inventory and Stock Movements pages:
+   width 100% = same width as the table box below it */
 .page-image {
-    width: 80%;
-    max-width: 900px;
+    width: 100%;
     height: auto;
     display: block;
     margin: 20px auto;
+    border-radius: 12px;
 }
 
 /* Tables (Inventory and Stock Movements): border-collapse merges cell borders into single lines */
@@ -546,38 +548,46 @@ footer {
 }
 
 
-
 /* ============================================================
-   CA2 additions: shop, basket, checkout, login and workspace
-   (same colours as CA1)
+   CA2 ADDITIONS
+   Styles for the new pages: shop, basket, checkout, login and register.
+   Same colours as CA1 (#078a86 green, #102f3f dark blue).
    ============================================================ */
 
-/* Navigation: links wrap onto a new line on small screens.
-   Basket and account links are pushed to the right with margin-left: auto */
+/* ---------- Navigation bar ---------- */
+
+/* flex-wrap: the menu links go to a new line when the screen is small */
 .navbar ul {
     flex-wrap: wrap;
 }
 
+/* margin-left: auto pushes "Basket" and "Login/Register" to the right side of the menu */
 .nav-basket {
     margin-left: auto;
 }
 
+/* The Login/Register (or "Hi, name" + Logout) links stay side by side */
 .nav-account {
     display: flex;
     align-items: center;
 }
 
+/* "Hi, name" text (not a link, so it is grey) */
 .nav-user {
     color: #66808e;
     padding: 15px 10px;
 }
 
-/* Used by JavaScript to show or hide sections */
+/* ---------- Helpers ---------- */
+
+/* JavaScript adds or removes this class to hide or show a section
+   (e.g. "Your orders" on the checkout page) */
 .hidden {
     display: none !important;
 }
 
-/* Second (outline) style for buttons next to a main button */
+/* White button with a green border, used next to a main green button
+   (e.g. "Continue shopping" next to "Go to checkout") */
 .secondary-button,
 .secondary-link {
     background: white;
@@ -590,49 +600,71 @@ footer {
     background: #edf8f7;
 }
 
+/* Links that look like buttons need inline-block to have padding like a button */
 a.button {
     display: inline-block;
 }
 
-/* <button> elements do not inherit the page font by default */
+/* <button> elements do not use the page font by default, so we set it here */
 .button,
 .remove-button {
     font-size: 15px;
     font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Space between the two buttons on the Home page hero */
 .hero-text .button {
     margin-right: 10px;
 }
 
+/* Space between two buttons placed side by side */
 .buttonindex.secondary-link {
     margin-left: 10px;
 }
 
-/* Product cards in the shop: flex column keeps the button at the bottom of every card */
+/* ---------- Shop: product cards (they also use the .card style from CA1) ---------- */
+
+/* flex column: the "Add to basket" button always stays at the bottom of the card */
 .product-card {
     display: flex;
     flex-direction: column;
 }
 
+/* Big price, e.g. €19.00
+   margin-top: auto pushes the price (and the button under it) to the bottom of the card,
+   so prices and buttons are at the same height on every card, even when one
+   description is longer than the others. padding-top keeps a space above the price. */
 .product-card .price {
     font-size: 24px;
     font-weight: bold;
     color: #102f3f;
-    margin-top: 15px;
+    margin-top: auto;
+    padding-top: 15px;
 }
 
+/* Small grey text next to the price, e.g. "per month" */
 .product-card .price small {
     font-size: 14px;
     font-weight: normal;
     color: #66808e;
 }
 
+/* margin-top: auto pushes the button to the bottom of the card */
 .product-card .button {
     margin: auto 18px 0;
     margin-top: 15px;
 }
 
+/* Product images: full card width, the same 2:1 shape on every card, nothing cut off */
+.product-card img {
+    height: auto;
+    aspect-ratio: 2 / 1;
+    object-fit: contain;
+    padding: 0;
+}
+
+/* "Product added to your basket." message.
+   position: sticky keeps it visible at the bottom of the screen while the user scrolls. */
 .shop-message {
     position: sticky;
     bottom: 15px;
@@ -642,15 +674,19 @@ a.button {
     padding: 0 15px;
 }
 
+/* :not(:empty) = only when the message has text, so an empty green box is not shown */
 .shop-message:not(:empty) {
     padding: 12px 15px;
 }
 
-/* Basket table */
+/* ---------- Basket and checkout tables ---------- */
+
+/* On phones, a wide table can scroll sideways instead of breaking the page */
 .table-scroll {
-    overflow-x: auto;     /* tables can scroll sideways on phones instead of breaking the page */
+    overflow-x: auto;
 }
 
+/* Small product image and name side by side in the basket table */
 .basket-product {
     display: flex;
     align-items: center;
@@ -662,6 +698,7 @@ a.button {
     border-radius: 6px;
 }
 
+/* The "−  2  +" quantity buttons */
 .qty {
     display: inline-flex;
     align-items: center;
@@ -675,13 +712,14 @@ a.button {
     border-radius: 6px;
     background: white;
     font-size: 18px;
-    cursor: pointer;
+    cursor: pointer;   /* hand cursor: shows it can be clicked */
 }
 
 .qty button:hover {
     border-color: #078a86;
 }
 
+/* "Remove" button: looks like a red underlined link */
 .remove-button {
     background: none;
     border: none;
@@ -691,12 +729,14 @@ a.button {
     text-decoration: underline;
 }
 
+/* "Total: €177.00" on the right */
 .basket-total {
     text-align: right;
     font-size: 22px;
     margin-top: 20px;
 }
 
+/* The buttons under the basket and checkout tables, on the right side */
 .basket-actions {
     display: flex;
     justify-content: flex-end;
@@ -704,6 +744,7 @@ a.button {
     flex-wrap: wrap;
 }
 
+/* Green box with the "Thank you! Your order has been placed." message */
 .confirmation {
     background: #e9f7f5;
     border-left: 5px solid #078a86;
@@ -714,11 +755,14 @@ a.button {
     color: #23733d;
 }
 
-/* Login and register forms */
+/* ---------- Login and register forms ---------- */
+
+/* The forms are narrower than the contact form */
 .auth-form {
     max-width: 480px;
 }
 
+/* "Already have an account? Log in" text under the form */
 .form-switch {
     margin-top: 15px;
     color: #5d7480;
@@ -729,85 +773,20 @@ a.button {
     font-weight: bold;
 }
 
-/* Inventory and movement forms: fields side by side, wrapping on small screens */
-.inline-form,
-.filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    align-items: flex-end;
-    max-width: none;
-    padding: 0;
-    border: none;
-}
+/* ============================================================
+   RESPONSIVE LAYOUT (tablets and phones)
+   ============================================================ */
 
-.inline-form label,
-.filters label {
-    flex: 1 1 160px;
-    margin-top: 0;
-}
-
-.filters {
-    margin-bottom: 20px;
-}
-
-.filters label:first-child {
-    flex: 3 1 260px;
-}
-
-select {
-    width: 100%;
-    padding: 11px;
-    margin-top: 6px;
-    border: 1px solid #b9cbd3;
-    border-radius: 6px;
-    background: white;
-    font-family: Arial, Helvetica, sans-serif;
-}
-
-.inline-form .button {
-    margin-top: 0;
-}
-
-/* Summary boxes at the top of the Inventory page */
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.stat {
-    background: white;
-    border: 1px solid #dce6ea;
-    border-radius: 12px;
-    padding: 20px;
-}
-
-.stat span {
-    color: #66808e;
-}
-
-.stat strong {
-    display: block;
-    font-size: 32px;
-    color: #102f3f;
-    margin-top: 8px;
-}
-
-.stat .stat-warning {
-    color: #a45a00;
-}
-
-/* ------------------------------------------------------------
-   Responsive layout for tablets and phones
-   ------------------------------------------------------------ */
+/* Tablets (900px or less): 2 cards per row instead of 3 */
 @media(max-width:900px) {
     .cards {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
+/* Phones (750px or less): everything in one column */
 @media(max-width:750px) {
+    /* Text and image one under the other instead of side by side */
     .hero,
     .video-container,
     .stock-description {
@@ -822,11 +801,12 @@ select {
         width: 100%;
     }
 
-    .cards,
-    .stats {
+    /* 1 card per row */
+    .cards {
         grid-template-columns: 1fr;
     }
 
+    /* Menu links centred, with less space around them */
     .navbar ul {
         justify-content: center;
     }
@@ -839,20 +819,7 @@ select {
         margin-left: 0;
     }
 
-    .page-image {
-        width: 100%;
-    }
-
     .buttonindex.secondary-link {
         margin-left: 0;
     }
-}
-
-/* Shown by js/common.js when the page is opened without the Node.js server */
-.server-warning {
-    background: #fff0d9;
-    color: #a45a00;
-    font-weight: bold;
-    text-align: center;
-    padding: 12px;
 }
