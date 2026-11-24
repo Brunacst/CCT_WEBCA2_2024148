@@ -1,48 +1,71 @@
 // shop.js
-// Loads the products from the server (which reads them from the database)
-// and shows one card per product with an "Add to basket" button.
+// Used by: shop.html (Plans & Services page)
+// What it does:
+//   1. Asks the server for the products (the server reads them from the MySQL database)
+//   2. Creates one card for each product (same "card" style as the Home page in CA1)
+//   3. Adds the product to the basket when the "Add to basket" button is clicked
 
-function productCard(product) {
-    return '<div class="card product-card">' +
-        '<img src="' + esc(product.image) + '" alt="' + esc(product.name) + '">' +
-        '<h3>' + esc(product.name) + '</h3>' +
-        '<p>' + esc(product.description) + '</p>' +
-        '<p class="price">' + formatPrice(product.price) + ' <small>' + esc(product.price_note) + '</small></p>' +
-        '<button class="button add-button" type="button" data-id="' + product.id + '">Add to basket</button>' +
-        '</div>';
+
+// ------------------------------------------------------------
+// Called by the onclick of each "Add to basket" button
+// productId = the id of the product in the database (e.g. 3)
+// ------------------------------------------------------------
+function addProduct(productId) {
+    // addToBasket() is in common.js (it saves the product in localStorage)
+    addToBasket(productId);
+
+    // Show a short message so the user knows it worked
+    document.getElementById("shopMessage").textContent = "Product added to your basket.";
 }
 
-async function loadProducts() {
-    const planList = document.getElementById('planList');
-    const serviceList = document.getElementById('serviceList');
 
-    try {
-        const response = await fetch('/api/products');      // GET request to server.js
-        const products = await response.json();
+// ------------------------------------------------------------
+// Load the products and show them on the page
+// ------------------------------------------------------------
+function loadProducts() {
+    // GET request to the route app.get("/products") in server.js
+    fetch("/products")
+        // Read the answer of the server as JSON (a list of products)
+        .then(response => response.json())
+        .then(data => {
+            // Two empty texts: one for the plans and one for the services
+            let plans = "";
+            let services = "";
 
-        const plans = products.filter(function (p) { return p.type === 'plan'; });
-        const services = products.filter(function (p) { return p.type === 'service'; });
+            // Go through every product that came from the database
+            for (let i = 0; i < data.length; i++) {
 
-        planList.innerHTML = plans.map(productCard).join('');
-        serviceList.innerHTML = services.map(productCard).join('');
-    } catch (error) {
-        planList.innerHTML = '<p class="error">Products could not be loaded. Is the server running?</p>';
-    }
+                // Build the HTML of one card.
+                // esc() (in common.js) protects the page against XSS (Lecture 11).
+                // onclick="addProduct(3)" tells the button which product to add.
+                let card =
+                    "<div class='card product-card'>" +
+                        "<img src='" + esc(data[i].image) + "' alt='" + esc(data[i].name) + "'>" +
+                        "<h3>" + esc(data[i].name) + "</h3>" +
+                        "<p>" + esc(data[i].description) + "</p>" +
+                        "<p class='price'>" + formatPrice(data[i].price) + " <small>" + esc(data[i].price_note) + "</small></p>" +
+                        "<button class='button' type='button' onclick='addProduct(" + data[i].id + ")'>Add to basket</button>" +
+                    "</div>";
+
+                // The "type" column in the database says if it is a plan or a service
+                if (data[i].type === "plan") {
+                    plans += card;      // add the card to the plans section
+                } else {
+                    services += card;   // add the card to the services section
+                }
+            }
+
+            // Put the cards inside the two empty <div> of shop.html
+            document.getElementById("planList").innerHTML = plans;
+            document.getElementById("serviceList").innerHTML = services;
+        })
+        // If the server is not running or something fails, show a message
+        .catch(error => {
+            console.log(error);
+            document.getElementById("planList").innerHTML =
+                "<p class='error'>Unable to load products. Please try again.</p>";
+        });
 }
 
-// One click listener for all "Add to basket" buttons (event delegation)
-document.querySelector('main').addEventListener('click', function (event) {
-    const button = event.target.closest('.add-button');
-    if (!button) return;
-
-    addToBasket(Number(button.dataset.id));
-
-    // Short feedback for the user
-    const name = button.parentElement.querySelector('h3').textContent;
-    document.getElementById('shopMessage').innerHTML =
-        esc(name) + ' was added to your basket. <a href="basket.html">View basket</a>';
-    button.textContent = 'Added ✓';
-    setTimeout(function () { button.textContent = 'Add to basket'; }, 1200);
-});
-
+// Run the function as soon as the page opens
 loadProducts();
