@@ -43,7 +43,9 @@ app.use(session({
 // Connect to MySQL first. The server only starts if the connection works.
 db.connect(function(error) {
     if (error) {
-        console.log("Database connection failed:", error.message);
+        // error.code helps to find the problem, e.g.:
+        // ECONNREFUSED = MySQL is not running, ER_ACCESS_DENIED_ERROR = wrong password in .env
+        console.log("Database connection failed:", error.code, error.message);
         return;
     }
     console.log("MySQL connected successfully");
@@ -224,7 +226,7 @@ app.post("/orders", function(req, res) {
 
     // Read the REAL prices from the database.
     // The browser only sends ids and quantities, so nobody can change a price.
-    let sql = "SELECT id, price FROM products";
+    let sql = "SELECT id, price, type FROM products";
     db.query(sql, function(error, products) {
         if (error) {
             return res.status(500).json({ message: "The order could not be saved." });
@@ -232,6 +234,7 @@ app.post("/orders", function(req, res) {
 
         let total = 0;
         let orderLines = [];   // each line: [product id, quantity, price]
+        let planCount = 0;     // how many plans are in the order (only 1 is allowed)
 
         for (let i = 0; i < basket.length; i++) {
             // Find this basket product in the list from the database
@@ -246,6 +249,15 @@ app.post("/orders", function(req, res) {
             // Product does not exist or quantity is not 1 or more: reject the order
             if (product === null || !(quantity >= 1)) {
                 return res.status(400).json({ message: "Your basket contains an invalid item." });
+            }
+
+            // A customer can only buy ONE plan (the shop page also checks this,
+            // but the server checks again because browser checks can be skipped)
+            if (product.type === "plan") {
+                planCount = planCount + quantity;
+            }
+            if (planCount > 1) {
+                return res.status(400).json({ message: "You can only order one plan." });
             }
 
             total = total + product.price * quantity;

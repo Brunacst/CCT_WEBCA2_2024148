@@ -600,6 +600,14 @@ footer {
     background: #edf8f7;
 }
 
+/* Disabled button (e.g. "One plan only" in the shop): grey and not clickable */
+.button:disabled,
+.button:disabled:hover {
+    background: #b9cbd3;
+    color: #ffffff;
+    cursor: not-allowed;
+}
+
 /* Links that look like buttons need inline-block to have padding like a button */
 a.button {
     display: inline-block;

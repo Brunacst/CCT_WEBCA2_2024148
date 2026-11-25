@@ -80,15 +80,24 @@ function showBasket() {
         let subtotal = product.price * basket[i].quantity;
         total = total + subtotal;
 
-        // One row of the table. The buttons call oneLess(), oneMore() and removeProduct()
+        // Quantity column:
+        // - plans: only 1 is allowed, so there are no − / + buttons
+        // - services: the − and + buttons call oneLess() and oneMore()
+        let quantityCell = "<span>1</span>";
+        if (product.type !== "plan") {
+            quantityCell =
+                "<div class='qty'>" +
+                    "<button type='button' onclick='oneLess(" + product.id + ")'>−</button>" +
+                    "<span>" + basket[i].quantity + "</span>" +
+                    "<button type='button' onclick='oneMore(" + product.id + ")'>+</button>" +
+                "</div>";
+        }
+
+        // One row of the table. The Remove button calls removeProduct()
         rows += "<tr>" +
             "<td class='basket-product'><img src='" + esc(product.image) + "' alt=''>" + esc(product.name) + "</td>" +
             "<td>" + formatPrice(product.price) + "</td>" +
-            "<td><div class='qty'>" +
-                "<button type='button' onclick='oneLess(" + product.id + ")'>−</button>" +
-                "<span>" + basket[i].quantity + "</span>" +
-                "<button type='button' onclick='oneMore(" + product.id + ")'>+</button>" +
-            "</div></td>" +
+            "<td>" + quantityCell + "</td>" +
             "<td>" + formatPrice(subtotal) + "</td>" +
             "<td><button type='button' class='remove-button' onclick='removeProduct(" + product.id + ")'>Remove</button></td>" +
             "</tr>";
