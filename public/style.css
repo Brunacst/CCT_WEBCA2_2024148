@@ -1,3 +1,5 @@
+/* ==================== GENERAL PAGE SETTINGS ==================== */
+
 /* Reset: remove default browser spacing so the site looks the same in every browser.
    border-box includes padding and border in the element's width */
 * {
@@ -24,19 +26,25 @@ body {
     flex-direction: column;
 }
 
+/* ==================== HEADER AND NAVIGATION MENU ==================== */
+
+/* Header area at the top of every page (logo + navigation menu) */
 header {   
     color: white;
 }
 
+/* Text inside the header */
 header p {
     color: #043641;
 }
 
+/* ShelfKeeper logo: fixed width; height: auto keeps the proportions */
 .logo {
     width: 190px;
     height: auto;
 }
 
+/* White menu bar under the logo, with a thin line at the bottom */
 .navbar {
     background: white;
     border-bottom: 1px solid #dce6ea;
@@ -49,6 +57,7 @@ header p {
     display: flex;
 }
 
+/* Menu links: bold, no underline, with space around them (padding) */
 .navbar a {
     display: inline-block;
     color: #315467;
@@ -64,11 +73,16 @@ header p {
     background: #edf8f7
 }
 
+/* ==================== MAIN CONTENT ==================== */
+
+/* Main content of every page: 90% of the screen, max 1150px, centred */
 main {
     width: 90%;
     max-width: 1150px;
     margin: 35px auto;
 }
+
+/* ==================== HOME PAGE ==================== */
 
 /* Hero: text and image side by side using flexbox */
 .hero {
@@ -86,6 +100,7 @@ main {
     padding: 10px 0;
 }
 
+/* Hero paragraph: grey text with extra line height, easier to read */
 .hero-text p {
     color: #5b7280;
     line-height: 1.7;
@@ -93,16 +108,19 @@ main {
     margin-bottom: 20px;
 }
 
+/* The hero image takes the other 50% */
 .hero-image {
     width: 50%;
 }
 
+/* The image fills its column, keeps its proportions and has rounded corners */
 .hero-image img {
     width: 100%;
     height: auto;
     border-radius: 12px;
 }
 
+/* Small green title above the main titles (e.g. "STOCK MANAGEMENT FOR SMALL BUSINESS") */
 .small-title {
     color: #078a86;
     font-size: 14px;
@@ -112,6 +130,7 @@ main {
     margin-bottom: 15px;
 }
 
+/* Big title of the hero */
 .hero h2 {
     font-size: 42px;
     line-height: 1.1;
@@ -131,26 +150,34 @@ main {
     font-weight: bold;
 }
 
+/* Darker green when the mouse is over the button */
 .buttonindex:hover {
     background: #056b68
 }
 
+/* Big title of each section (e.g. "Why ShelfKeeper?") */
 .section-header {
     margin-top: 10px;
     color: #123847;
     font-size: 30px;
 }
 
+/* "How it helps" section on the Home page: space around the text */
 .how-it-helps {
     padding: 30px 25px;
 }
 
+/* Grey description text under the section titles */
 .section-description {
     margin-top: 15px;
     color: #526b76;
     font-size: 18px;
 }
 
+/* ==================== BOXES AND CARDS ==================== */
+
+/* White boxes (e.g. "Stock In" and "Stock Out" on the Stock Movements page).
+   transition: 0.2s makes the hover effect smooth */
 .box {
     width: 31%;
     min-width: 230px;
@@ -165,6 +192,7 @@ main {
     transition: 0.2s ease;
 }
 
+/* Image inside a box: object-fit: contain shows the whole image without stretching it */
 .box img {
     width: 100%;
     height: 150px;
@@ -175,11 +203,13 @@ main {
     margin-bottom: 15px;
 }
 
+/* Title inside a box */
 .box h3 {
     color: #102f3f;
     margin-bottom: 8px
 }
 
+/* Text inside a box: grey, with comfortable line spacing */
 .box p {
     color: #667c88;
     line-height: 1.5
@@ -199,6 +229,8 @@ main {
     margin-top: 25px;
 }
 
+/* One card: white background and rounded corners.
+   overflow: hidden cuts the image so it follows the rounded corners */
 .card {
     background: white;
     border: 1px solid #dce6ea;
@@ -208,6 +240,7 @@ main {
     transition: 0.2s ease;
 }
 
+/* Hover: green border and the card moves up 3px, so the user sees it can be clicked */
 .card:hover {
     border-color: #078a86;
     transform: translateY(-3px);
@@ -223,12 +256,14 @@ main {
     padding: 10px;
 }
 
+/* Title of the card */
 .card h3 {
     color: #102f3f;
     font-size: 20px;
     margin: 18px 18px 8px;
 }
 
+/* Text of the card */
 .card p {
     color: #667c88;
     line-height: 1.5;
@@ -242,6 +277,9 @@ a.card {
     color: inherit;
 }
 
+/* ==================== CONTENT SECTIONS ==================== */
+
+/* White section box used on many pages (e.g. "Why ShelfKeeper?", the tables, the shop sections) */
 .info {
     background: white;
     border: 1px solid #dce6ea;
@@ -250,6 +288,7 @@ a.card {
     margin-top: 25px
 }
 
+/* "Stock In" and "Stock Out" boxes side by side and centred (Stock Movements page) */
 .stock-description {
     display: flex;
     justify-content: center;
@@ -257,11 +296,13 @@ a.card {
     margin-top: 25px;
 }
 
+/* Title inside a section box */
 .info h2 {
     color: #102f3f;
     margin-bottom: 20px;
 }
 
+/* Paragraphs and list items inside a section box: grey text with line spacing */
 .info p,
 .info li {
     margin-top: 10px;
@@ -269,6 +310,7 @@ a.card {
     line-height: 1.6
 }
 
+/* Space under each paragraph */
 .info p {
     margin-bottom: 15px;
 }
@@ -281,15 +323,20 @@ a.card {
     margin-top: 20px
 }
 
+/* ==================== PAGE TITLES ==================== */
+
+/* Title area at the top of each page (e.g. Inventory, Checkout) */
 .page-heading {
     margin-bottom: 25px
 }
 
+/* Small green title above the page title (e.g. "PRODUCTS / STOCK") */
 .page-heading .small-title {
     display: block;
     margin-bottom: 8px
 }
 
+/* Description under the page title */
 .page-heading p {
     color: #66808e;
     line-height: 1.6;
@@ -305,6 +352,8 @@ a.card {
     border-radius: 12px;
 }
 
+/* ==================== TABLES AND STATUS LABELS ==================== */
+
 /* Tables (Inventory and Stock Movements): border-collapse merges cell borders into single lines */
 table {
     width: 100%;
@@ -312,11 +361,13 @@ table {
     background: white
 }
 
+/* Header row of the table: dark blue background with white text */
 th {
     background: #102f3f;
     color: white
 }
 
+/* All cells: space inside (padding) and a thin line between the rows */
 th,
 td {
     margin-top: 10px;
@@ -331,10 +382,12 @@ td:last-child {
     text-align: center;
 }
 
+/* Cell with a status or movement label: centred */
 .movement-cell {
     text-align: center;
 }
 
+/* Shared style of all status labels (In Stock, Low Stock, Out of Stock) */
 .status {
     padding: 5px 10px;
     border-radius: 5px;
@@ -351,6 +404,7 @@ td:last-child {
     border-radius: 20px;
 }
 
+/* "Low Stock" label: orange */
 .low-stock {
     display: inline-block;
     color: #a45a00;
@@ -360,6 +414,7 @@ td:last-child {
     border-radius: 20px;
 }
 
+/* "Out of Stock" label: red */
 .out-of-stock {
     display: inline-block;
     color: #420505;
@@ -371,6 +426,7 @@ td:last-child {
 
 /* Movement labels: green for stock in, red for stock out */
 .movement-in,
+/* "Out" label: red */
 .movement-out {
     display: inline-block;
     padding: 8px 18px;
@@ -378,6 +434,7 @@ td:last-child {
     font-weight: bold;
 }
 
+/* "In" label: green */
 .movement-in {
     color: #16805c;
     background-color: #e3f4f1;
@@ -388,6 +445,8 @@ td:last-child {
     background-color: #dc7484;
 }
 
+/* ==================== FORMS ==================== */
+
 /* Contact form styles */
 form {
     background: white;
@@ -397,6 +456,7 @@ form {
     max-width: 720px
 }
 
+/* Name of each field, above the box (e.g. "Email:") */
 label {
     display: block;
     margin-top: 15px;
@@ -404,6 +464,7 @@ label {
     color: #294a5b
 }
 
+/* Text boxes: full width, rounded corners and the same font as the page */
 input,
 textarea {
     width: 100%;
@@ -421,6 +482,7 @@ textarea {
 }
 
 
+/* Green button used in the forms (e.g. "Send Query", "Log in") */
 .button {
     background: #078a86;
     color: white;
@@ -433,6 +495,7 @@ textarea {
     font-weight: bold
 }
 
+/* Darker green when the mouse is over the button */
 .button:hover {
     background: #056b68
 }
@@ -443,10 +506,13 @@ textarea {
     font-size: 14px
 }
 
+/* Green success message (e.g. "Thank you! Your query has been submitted.") */
 .success {
     color: #23733d;
     font-weight: bold
 }
+
+/* ==================== FOOTER ==================== */
 
 /* margin-top: auto pushes the footer to the bottom of the page (works with body flex column) */
 footer {
@@ -457,6 +523,8 @@ footer {
     margin-top: auto;
 }
 
+/* ==================== CONTACT PAGE ==================== */
+
 /* Form and contact details side by side */
 .two-column {
     margin-top: 25px;
@@ -465,11 +533,13 @@ footer {
     align-items: flex-start;
 }
 
+/* Form column: takes 2 parts of the width (flex: 2) */
 .contact-form {
     flex: 2;
     width: auto;
 }
 
+/* "Other ways to reach us" box: takes 1 part of the width (flex: 1) */
 .contact-details {
     display: flex;
     flex-direction: column;
@@ -482,28 +552,35 @@ footer {
     padding: 20px;
 }
 
+/* Phone, email, office and hours, one under the other */
 .contact-info {
     display: flex;
     flex-direction: column;
     gap: 12px
 }
 
+/* Each item: its name and value, one under the other */
 .contact-info div {
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
 
+/* Name of each item in bold (e.g. "Phone") */
 .contact-info p {
     font-weight: bold;
 }
 
+/* The form uses all the width of its column */
 .contact-form form {
     width: 100%;
     max-width: none;
 }
 
 
+/* ==================== HOME PAGE VIDEO ==================== */
+
+/* "See it in action" section: text and video side by side */
 .video-container {
     background: white;
     border: 1px solid #dce6ea;
@@ -514,11 +591,13 @@ footer {
     align-items: center;
 }
 
+/* The text takes 60% of the width */
 .video-text {
     width: 60%;
 }
 
 
+/* The video takes 40% of the width and is centred */
 .video-box {
     width: 40%;
     text-align: center;
@@ -532,13 +611,17 @@ footer {
     border-radius: 10px;
 }
 
+/* ==================== RESPONSIVE LAYOUT (CA1) ==================== */
+
 /* Mobile layout: stack columns when the screen is narrower than 750px */
 @media(max-width:750px) {
 
+    /* Form and contact details one under the other */
     .two-column {
         display: block;
     }
 
+    /* Each column uses the full width */
     .contact-form,
     .contact-details {
         width: 100%;

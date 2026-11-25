@@ -2,6 +2,8 @@
 <html lang="en">
 
 <head>
+    <!-- Head: <title> = text on the browser tab; charset utf-8 = shows accents and symbols like €;
+         viewport = makes the page fit phone screens (responsive); link = connects the CSS file -->
     <title>ShelfKeeper - Contact Us</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,7 +22,7 @@
             <div class="container">
                 <ul>
                     <li><a href="index.html">Home</a></li>
-                    <li><a href="shop.html">Plans &amp; Services</a></li>
+                    <li><a href="shop.html">Plans & Services</a></li>
                     <li><a href="inventory.html">Inventory</a></li>
                     <li><a href="movements.html">Stock Movements</a></li>
                     <li><a href="contact.html" class="active">Contact Us</a></li>
@@ -33,6 +35,7 @@
 
     <main id="main">
 
+        <!-- Page title and description -->
         <section>
             <div class="section-header">
                 <span class="small-title">GET IN TOUCH</span>
@@ -42,15 +45,20 @@
             </div>
         </section>
 
+        <!-- Two columns: the contact form (left) and other ways to reach us (right) -->
         <div class="two-column">
 
             <div class="panel contact-form">
+                <!-- CONTACT FORM
+                     novalidate = the browser's own messages are turned off; contact.js checks the fields.
+                     Each <span class="error"> shows the error message of the field above it. -->
                 <form id="contactForm" novalidate>
 
                     <label for="name">Name:</label>
                     <input type="text" id="name" name="name">
                     <span id="nameError" class="error"></span>
 
+                    <!-- inputmode="numeric" shows the number keyboard on phones -->
                     <label for="phone">Phone:</label>
                     <input type="text" id="phone" name="phone" inputmode="numeric">
                     <span id="phoneError" class="error"></span>
@@ -59,18 +67,22 @@
                     <input type="email" id="email" name="email">
                     <span id="emailError" class="error"></span>
 
+                    <!-- Query: the question or message of the customer (textarea = text box with many lines) -->
                     <label for="query">Query:</label>
                     <textarea id="query" name="query"></textarea>
                     <span id="queryError" class="error"></span>
 
+                    <!-- When the form is submitted, contact.js checks all the fields -->
                     <button type="submit" class="button">Send Query</button>
 
+                    <!-- Thank-you message, written by contact.js when everything is correct -->
                     <p id="successMessage" class="success"></p>
 
                 </form>
 
             </div>
 
+            <!-- Other ways to reach us: phone, email, office and opening hours -->
             <div class="panel contact-details">
                 <h3>Other ways to reach us</h3>
 

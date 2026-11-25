@@ -2,6 +2,8 @@
 <html lang="en">
 
 <head>
+    <!-- Head: <title> = text on the browser tab; charset utf-8 = shows accents and symbols like €;
+         viewport = makes the page fit phone screens (responsive); link = connects the CSS file -->
     <title>ShelfKeeper - Home</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,18 +34,21 @@
     </header>
 
     <main>
+        <!-- Hero: first section of the Home page, with the main title, two buttons and an image -->
         <section class="hero">
             <div class="hero-text">
                 <div class="small-title">STOCK MANAGEMENT FOR SMALL BUSINESS</div>
                 <h1>Keep your stock under control</h1>
                 <p>ShelfKeeper helps small businesses organise products, check quantities and keep track of stock
                     movements.</p>
+                <!-- Two buttons: go to the shop (main green button) or see the Inventory demo (outline button) -->
                 <a class="button" href="shop.html">See Plans &amp; Prices</a>
                 <a class="button secondary-button" href="inventory.html">View Inventory</a>
             </div>
             <div class="hero-image"><img src="images/warehouse2.png" alt="Small business warehouse"></div>
         </section>
 
+        <!-- "How it helps": short introduction to the service -->
         <section class="how-it-helps">
 
             <p class="small-title">HOW IT HELPS</p>
@@ -56,6 +61,7 @@
 
         </section>
 
+        <!-- Video section: text on the left and a YouTube video on the right -->
         <section class="video-container">
 
             <div class="video-text">
@@ -69,6 +75,7 @@
             </div>
 
             <div class="video-box">
+                <!-- iframe = shows the YouTube video inside the page -->
                 <iframe src="https://www.youtube.com/embed/0StZYxjGHB0" title="How ShelfKeeper Works" allowfullscreen>
                 </iframe>
             </div>
@@ -79,9 +86,10 @@
         <section class="container">
             <div class="cards">
 
-                <!-- Card 1: links to the Inventory page -->
+                <!-- Card 1: links to the Inventory page.
+                     inventory-card.jpg = a part of the CA1 inventory image, in the same 2:1 shape as the other card images -->
                 <a class="card" href="inventory.html">
-                    <img src="images/inventory3.0.png" alt="Products organised on shelves">
+                    <img src="images/inventory-card.jpg" alt="ShelfKeeper inventory screen on a laptop">
                     <h3>Inventory</h3>
                     <p>Check your products and current quantities quickly.</p>
                 </a>

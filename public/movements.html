@@ -2,6 +2,8 @@
 <html lang="en">
 
 <head>
+    <!-- Head: <title> = text on the browser tab; charset utf-8 = shows accents and symbols like €;
+         viewport = makes the page fit phone screens (responsive); link = connects the CSS file -->
     <title>ShelfKeeper - Stock Movements</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,10 +34,12 @@
     </header>
 
     <main>
+        <!-- Page title and description -->
         <section class="page-heading"><span class="small-title">WORKSPACE / ACTIVITY</span>
             <h1 class="section-header">Stock Movements</h1>
             <p class="section-description">A record of goods coming in (deliveries) and going out (sales, use or damage).</p>
         </section>
+        <!-- Banner image showing the stock movement process -->
         <img class="page-image" src="images/movements.png" alt="Stock movements">
 
         <!-- Demonstration table from CA1 (fixed HTML, not from the database) -->
@@ -43,6 +47,7 @@
             <h2>Recent Activity</h2>
             <p class="section-description">Demonstration data for the website prototype.</p>
             <div class="table-scroll">
+                <!-- Movement labels use the classes movement-in (green) and movement-out (red) -->
                 <table>
                     <tr>
                         <th>Date</th>
@@ -93,6 +98,7 @@
             <a class="buttonindex" href="shop.html">See Plans &amp; Prices</a>
         </section>
 
+        <!-- Two boxes explaining the movement types: In (deliveries) and Out (sales or use) -->
         <section class="container stock-description">
             <div class="box">
                 <h3>Movement Type - In</h3>
